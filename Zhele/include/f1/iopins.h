@@ -11,8 +11,8 @@
 #define ZHELE_IOPINS_H
 #include <stm32f1xx.h>
 
-#include <f1/ioports.h>
+#include "ioports.h"
 
-#include <common/iopins.h>
+#include "../common/iopins.h"
 
 #endif //! ZHELE_IOPINS_H
