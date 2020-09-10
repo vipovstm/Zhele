@@ -12,6 +12,6 @@
 
 #include <stm32f1xx.h>
 
-#include <common/pinlist.h>
+#include "../common/pinlist.h"
 
 #endif //! ZHELE_PINLIST_H
