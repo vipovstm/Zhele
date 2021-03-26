@@ -43,6 +43,18 @@ namespace Zhele::Usb
             RCC->CFGR |= RCC_CFGR_USBPRE;
         }
     }
+
+    template<
+        uint16_t _UsbVersion,
+        DeviceClass _Class,
+        uint8_t _SubClass,
+        uint8_t _Protocol,
+        uint16_t _VendorId,
+        uint16_t _ProductId,
+        uint16_t _DeviceReleaseNumber,
+        typename _Ep0,
+        typename... _Configurations>
+    using Device = DeviceBase<UsbRegs, USB_IRQn, Zhele::Clock::UsbClock, _UsbVersion, _Class, _SubClass, _Protocol, _VendorId, _ProductId, _DeviceReleaseNumber, _Ep0, _Configurations...>;
 }
 
 #endif //! ZHELE_USB_H
