@@ -65,28 +65,18 @@ void ConfigureLeds()
 }
 
 template<>
-void CdcDataEndpoint::HandleRx()
+void CdcDataEndpoint::HandleRx(const void* data, uint16_t size)
 {
-    uint8_t* data;
-    if (CdcDataEndpoint::GetCurrentBuffer() == 0)
-    {
-        data = reinterpret_cast<uint8_t*>(CdcDataEndpoint::Buffer0);
-    }
-    else
-    {
-        data = reinterpret_cast<uint8_t*>(CdcDataEndpoint::Buffer1);
-    }
+    uint8_t* buffer = reinterpret_cast<uint8_t*>(data);
 
-    if(data[0] == '0')
+    if(buffer[0] == '0')
     {
         Led::Clear();
     }
-    if(data[0] == '1')
+    if(buffer[0] == '1')
     {
         Led::Set();
     }
-
-    CdcDataEndpoint::SwitchBuffer();
 }
 
 extern "C" void USB_IRQHandler()
