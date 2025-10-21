@@ -1,7 +1,7 @@
 /**
  * @file
  * EXTI methods implementation
- * 
+ *
  * @author Alexey Zhelonkin
  * @date 2020
  * @license FreeBSD
@@ -67,6 +67,12 @@ namespace Zhele
     void Exti<_Line, _IRQn>::ClearInterruptFlag()
     {
         EXTI->PR |= (1 << _Line);
+    }
+
+    template<uint8_t _Line, IRQn_Type _IRQn>
+    bool Exti<_Line, _IRQn>::GetInterruptFlag()
+    {
+        return (EXTI->PR & (1 << _Line));
     }
 }
 #endif //! ZHELE_EXTI_IMPL_COMMON_H

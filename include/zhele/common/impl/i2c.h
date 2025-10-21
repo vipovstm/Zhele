@@ -497,18 +497,14 @@ namespace Zhele
             uint32_t sourceClock = _ClockCtrl::ClockFreq();
             CalcTiming<_Regs>(sourceClock, i2cClockSpeed, dutyCycle2);
 
+            uint32_t sourceClockInMhz = sourceClock / 1000000;
+            _Regs()->CR2 = ((sourceClockInMhz & I2C_CR2_FREQ_Msk) << I2C_CR2_FREQ_Pos);
             _Regs()->CR1 |= (I2C_CR1_ACK | I2C_CR1_PE);
 
             while ((_Regs()->CR1 & I2C_CR1_PE) == 0) {};
 
             _Regs()->OAR1 = 2;
             _Regs()->OAR2 = 0;
-
-            NVIC_EnableIRQ(_EventIrqNumber);
-            if constexpr(_EventIrqNumber != _ErrorIrqNumber)
-            {
-                NVIC_EnableIRQ(_ErrorIrqNumber);
-            }
         }
 
         I2C_TEMPLATE_ARGS
@@ -851,6 +847,9 @@ namespace Zhele
             }
             if(lastevent & AckFailure)
             {
+                #if defined(I2C_TYPE_2)
+                _Regs()->CR1 = (_Regs()->CR1 & (~I2C_CR1_ACK)) | I2C_CR1_STOP;
+                #endif
                 return I2cStatus::Nack;
             }
             if(lastevent & ArbitrationLost)

@@ -76,7 +76,7 @@ namespace Zhele
         
         RegAddr8Bit = 0, ///< 7-bit register address
         RegAddr16Bit = 2, ///< 16-bit register address
-        RegAddrNone = 3, ///< No register (read/write in device direct)
+        RegAddrNone = 4, ///< No register (read/write in device direct)
     };
 
     /**

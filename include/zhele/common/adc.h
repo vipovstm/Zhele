@@ -102,6 +102,8 @@ namespace Zhele
             using AdcDivider = typename _ClockCtrl::Prescaler;
             using ClockSource = typename _ClockCtrl::ClockSource;
 
+            using DmaChannel = _DmaChannel;
+
             /// Conversion mode
             enum class ConversionMode : uint8_t
             {

@@ -575,7 +575,7 @@ namespace Zhele::Private
     template <typename... _Pins>
     bool ADC_TEMPLATE_QUALIFIER::StartRegular(uint16_t *dataBuffer, uint16_t scanCount)
     {
-        return StartRegular({Pins::template PinIndex<_Pins>::Value...}, dataBuffer, scanCount);
+        return StartRegular({Pins::template IndexOf<_Pins>...}, dataBuffer, scanCount);
     }
 
     ADC_TEMPLATE_ARGS

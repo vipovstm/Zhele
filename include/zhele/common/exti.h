@@ -1,7 +1,7 @@
 /**
  * @file
  * Implements EXTI
- * 
+ *
  * @author Alexey Zhelonkin
  * @date 2020
  * @license FreeBSD
@@ -15,7 +15,7 @@ namespace Zhele
 {
     /**
      * @brief Implements EXTI
-     * 
+     *
      * @tparam _Line EXTI line
      * @tparam _IRQn IRQ number
      */
@@ -32,10 +32,10 @@ namespace Zhele
 
         /**
          * @brief Init EXTI
-         * 
+         *
          * @tparam trigger Trigger type
          * @tparam port GPIO port
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -44,10 +44,10 @@ namespace Zhele
 
         /**
          * @brief Init EXTI
-         * 
+         *
          * @param [in] trigger Trigger type
          * @param [in] portId GPIO port (as char: 'A', 'B', ...)
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -55,9 +55,9 @@ namespace Zhele
 
         /**
          * @brief Select port for this EXTI
-         * 
+         *
          * @tparam port GPIO port
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -66,9 +66,9 @@ namespace Zhele
 
         /**
          * @brief Select port for this EXTI
-         * 
+         *
          * @param [in] PortID GPIO port (as char: 'A', 'B', ...)
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -76,13 +76,13 @@ namespace Zhele
 
         /**
          * @brief Init pin for use it as exti input
-         * 
+         *
          * @tparam Pin GPIO pin
-         * 
+         *
          * @param [in] pullMode Pull mode
          * @param [in] driverType Driver type
          * @param [in] speed Speed
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -94,7 +94,7 @@ namespace Zhele
 
         /**
          * @brief Enable interrupt for this EXTI line
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -102,7 +102,7 @@ namespace Zhele
 
         /**
          * @brief Disable interrupt for this EXTI line
-         * 
+         *
          * @par Returns
          *  Nothing
          */
@@ -110,16 +110,24 @@ namespace Zhele
 
         /**
          * @brief Clear interrupt flag for this EXTI line
-         * 
+         *
          * @par Returns
          *  Nothing
          */
         static void ClearInterruptFlag();
 
+        /**
+         * @brief Get interrupt flag for this EXTI line
+         *
+         * @par Returns
+         *  Interrupt flag
+         */
+        static bool GetInterruptFlag();
+
     private:
         /**
          * @brief Enable clock for use EXTI.
-         * 
+         *
          * @par Returns
          *  Nothing
          */
