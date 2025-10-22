@@ -776,7 +776,7 @@ namespace Zhele
             if(HasAnyFlag(opts, I2cOpts::RegAddr16Bit))
             {
                 _Regs()->DR = static_cast<uint8_t>(regAddr);
-                if(!WaitEvent(Events::RxNotEmpty | Events::MasterSlave | Events::BusBusy))
+                if(!WaitEvent(Events::ByteTransferFinished | Events::TxEmpty | Events::MasterSlave | Events::BusBusy | Events::TransmitterReceiver))
                     return false;
             
                 _Regs()->DR = static_cast<uint8_t>(regAddr >> 8);
