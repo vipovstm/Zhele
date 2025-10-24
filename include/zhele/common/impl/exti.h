@@ -74,5 +74,11 @@ namespace Zhele
     {
         return (EXTI->PR & (1 << _Line));
     }
+
+    template<uint8_t _Line, IRQn_Type _IRQn>
+    void Exti<_Line, _IRQn>::ForceInterrupt()
+    {
+        EXTI->SWIER |= (1 << _Line);
+    }
 }
 #endif //! ZHELE_EXTI_IMPL_COMMON_H

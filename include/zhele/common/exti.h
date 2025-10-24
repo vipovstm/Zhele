@@ -124,6 +124,14 @@ namespace Zhele
          */
         static bool GetInterruptFlag();
 
+        /**
+         * @brief Force interrupt for this EXTI line
+         *
+         * @par Returns
+         *  Nothing
+         */
+        static void ForceInterrupt();
+
     private:
         /**
          * @brief Enable clock for use EXTI.
