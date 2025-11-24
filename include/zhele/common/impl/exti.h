@@ -52,7 +52,7 @@ namespace Zhele
     template<uint8_t _Line, IRQn_Type _IRQn>
     void Exti<_Line, _IRQn>::EnableInterrupt()
     {
-        EXTI->IMR = (EXTI->IMR & ~(1 << _Line)) | (1 << _Line);
+        EXTI->IMR |= (1 << _Line);
         NVIC_EnableIRQ(_IRQn);
     }
 

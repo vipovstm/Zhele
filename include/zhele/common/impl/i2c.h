@@ -493,12 +493,15 @@ namespace Zhele
             
             _Regs()->CR1 = 0;
             while (_Regs()->CR1 & I2C_CR1_PE) {};
+
+            _Regs()->CR1 |= I2C_CR1_SWRST;
+            _Regs()->CR1 &= ~I2C_CR1_SWRST;
             
             uint32_t sourceClock = _ClockCtrl::ClockFreq();
             CalcTiming<_Regs>(sourceClock, i2cClockSpeed, dutyCycle2);
 
-            uint32_t sourceClockInMhz = sourceClock / 1000000;
-            _Regs()->CR2 = ((sourceClockInMhz & I2C_CR2_FREQ_Msk) << I2C_CR2_FREQ_Pos);
+            // uint32_t sourceClockInMhz = sourceClock / 1000000;
+            // _Regs()->CR2 = ((sourceClockInMhz & I2C_CR2_FREQ_Msk) << I2C_CR2_FREQ_Pos);
             _Regs()->CR1 |= (I2C_CR1_ACK | I2C_CR1_PE);
 
             while ((_Regs()->CR1 & I2C_CR1_PE) == 0) {};
@@ -814,7 +817,7 @@ namespace Zhele
         I2C_TEMPLATE_ARGS
         bool I2C_TEMPLATE_QUALIFIER::WaitWhileBusy()
         {
-            for(uint32_t i = _timeout; i >= 0 && Busy(); --i);
+            for(uint32_t i = _timeout; i > 0 && Busy(); --i);
 
             return !Busy();
         }

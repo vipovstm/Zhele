@@ -38,9 +38,9 @@ namespace Zhele
             SdaPins::SetConfiguration(SdaPins::AltFunc, maskSda);
             SdaPins::SetDriverType(SdaPins::OpenDrain, maskSda);
 
-            Clock::AfioClock::Enable();
             if(sclPinNumber == 1)
             {
+                Clock::AfioClock::Enable();
                 Zhele::IO::Private::PeriphRemap<_ClockCtrl>::Set(1);
             }
         }
@@ -64,6 +64,7 @@ namespace Zhele
 
             if constexpr(sclPinNumber == 1)
             {
+                Clock::AfioClock::Enable();
                 Zhele::IO::Private::PeriphRemap<_ClockCtrl>::Set(1);
             }
         }

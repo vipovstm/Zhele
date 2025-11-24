@@ -598,7 +598,7 @@ namespace Zhele
                 static void SetSpeed()
                 {
                     constexpr unsigned lowMaskPart = ConfigurationMask(mask);
-                    constexpr unsigned highMaskPart = ConfigurationMask(mask);
+                    constexpr unsigned highMaskPart = ConfigurationMask(mask >> 8);
                     _Regs()->CRL = (_Regs()->CRL & ~(lowMaskPart * 0x03)) | lowMaskPart * speed;
                     _Regs()->CRH = (_Regs()->CRH & ~(highMaskPart * 0x03)) | highMaskPart * speed;
                 }
@@ -680,7 +680,7 @@ namespace Zhele
                 static void SetDriverType()
                 {
                     constexpr unsigned lowMaskPart = ConfigurationMask(mask);
-                    constexpr unsigned highMaskPart = ConfigurationMask(mask);
+                    constexpr unsigned highMaskPart = ConfigurationMask(mask >> 8);
                     _Regs()->CRL = (_Regs()->CRL & ~(lowMaskPart * 0x04)) | lowMaskPart * driver;
                     _Regs()->CRH = (_Regs()->CRH & ~(highMaskPart * 0x04)) | highMaskPart * driver;
                 }

@@ -23,6 +23,8 @@ namespace Zhele
     class Exti
     {
     public:
+        static constexpr IRQn_Type IRQn = _IRQn;
+
         enum Trigger
         {
             Rising = 1,
