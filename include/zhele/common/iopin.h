@@ -237,6 +237,9 @@ namespace Zhele
             static void Set(bool val);
             static void Set();
             static void Clear();
+            static bool IsSet();
+            static void WaitForSet();
+            static void WaitForClear();
         };
     }
 }

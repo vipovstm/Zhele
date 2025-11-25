@@ -158,6 +158,24 @@ namespace Zhele::IO
 	{
 		TPin<_Port, _Pin, _ConfigPort>::Set();
 	}
+
+    template<typename _Port, uint8_t _Pin, typename _ConfigPort>
+	bool InvertedPin<_Port, _Pin, _ConfigPort>::IsSet()
+	{
+		return !TPin<_Port, _Pin, _ConfigPort>::IsSet();
+	}
+
+    template<typename _Port, uint8_t _Pin, typename _ConfigPort>
+	void InvertedPin<_Port, _Pin, _ConfigPort>::WaitForSet()
+	{
+		while (!IsSet()) continue;
+	}
+
+	template<typename _Port, uint8_t _Pin, typename _ConfigPort>
+	void InvertedPin<_Port, _Pin, _ConfigPort>::WaitForClear()
+	{
+		while (IsSet()) continue;
+	}
 }
 
 #endif //! ZHELE_IOPIN_IMPL_COMMON_H
