@@ -82,8 +82,9 @@ namespace Zhele::IO
         DECLARE_IO_BITFIELD_WRAPPER(AFIO->MAPR, I2c1RemapBitField, AFIO_MAPR_I2C1_REMAP)
         DECLARE_PERIPH_REMAP(Zhele::Clock::I2c1Clock, I2c1RemapBitField)
 
-        template<typename Clock>
-        using PeriphRemap = typename Private::PeriphRemapBitField<Clock>::BitField;
+        // CAN remap
+        DECLARE_IO_BITFIELD_WRAPPER(AFIO->MAPR, Can1RemapBitField, AFIO_MAPR_CAN_REMAP)
+        DECLARE_PERIPH_REMAP(Zhele::Clock::Can1Clock, Can1RemapBitField)
 
         // SWJ remap
         DECLARE_IO_BITFIELD_WRAPPER(AFIO->MAPR, SwjRemapBitField, AFIO_MAPR_SWJ_CFG)
@@ -95,22 +96,20 @@ namespace Zhele::IO
     using Timer1Remap = Private::PeriphRemap<Zhele::Clock::Tim1Clock>;
     using Timer2Remap = Private::PeriphRemap<Zhele::Clock::Tim2Clock>;
     using Timer3Remap = Private::PeriphRemap<Zhele::Clock::Tim3Clock>;
-#if defined (TIM4)
+#if defined(TIM4)
     using Timer4Remap = Private::PeriphRemap<Zhele::Clock::Tim4Clock>;
 #endif
     using Usart1Remap = Private::PeriphRemap<Zhele::Clock::Usart1Clock>;
     using Usart2Remap = Private::PeriphRemap<Zhele::Clock::Usart2Clock>;
-
-#if defined (USART3)
+#if defined(USART3)
     using Usart3Remap = Private::PeriphRemap<Zhele::Clock::Usart3Clock>;
 #endif
     using Spi1Remap = Private::PeriphRemap<Zhele::Clock::Spi1Clock>;
 #if defined(AFIO_MAPR_SPI3_REMAP)
     using Spi3Remap = Private::PeriphRemap<Zhele::Clock::Spi3Clock>;
 #endif
-
     using I2c1Remap = Private::PeriphRemap<Zhele::Clock::I2c1Clock>;
-
+    using CanRemap = Private::PeriphRemap<Zhele::Clock::Can1Clock>;
     using SwjRemap = Private::SwjRemapBitField;
 } // namespace Zhele::IO
 
