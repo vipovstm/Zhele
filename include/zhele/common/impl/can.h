@@ -98,7 +98,7 @@ namespace Zhele
         }
 
         CAN_TEMPLATE_ARGS
-        CanBase::Status CAN_TEMPLATE_QUALIFIER::Write(uint32_t id, const uint8_t* data, uint8_t size, CanBase::Opts opts)
+        CanBase::Status CAN_TEMPLATE_QUALIFIER::WriteAsync(uint32_t id, const uint8_t* data, uint8_t size, CanBase::Opts opts)
         {
             DataBuffer lowReg, highReg {};
             uint8_t mailbox = 0;
@@ -144,6 +144,14 @@ namespace Zhele
             _Regs()->sTxMailBox[mailbox].TIR |= CAN_TI0R_TXRQ;
 
             return Status::Success;
+        }
+
+        CAN_TEMPLATE_ARGS
+        CanBase::Status CAN_TEMPLATE_QUALIFIER::Write(uint32_t id, const uint8_t* data, uint8_t size, CanBase::Opts opts)
+        {
+            Status status;
+            while ((status = WriteAsync(id, data, size, opts)) == Status::MailboxFull) {}
+            return status;
         }
 
         CAN_TEMPLATE_ARGS

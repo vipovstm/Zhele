@@ -183,6 +183,18 @@ namespace Zhele
             static void Init(uint32_t baudrate, Modes modes = Modes{});
 
             /**
+             * @brief Write data to bus asynchronously.
+             *
+             * @param [in] id Message ID.
+             * @param [in] data Data buffer.
+             * @param [in] size Data size.
+             * @param [in] opts Options.
+             *
+             * @returns Write status.
+             */
+            static Status WriteAsync(uint32_t id, const uint8_t* data, uint8_t size, Opts opts = Opts::None);
+
+            /**
              * @brief Write data to bus.
              *
              * @param [in] id Message ID.
